@@ -1,0 +1,104 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+import { Image } from "astro:assets";
+import mainImage from "../../assets/tomoyasu.jpg"
+import Image from "astro/components/Image.astro";
+---
+<style lang="scss">
+    .mainImg{
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        margin-bottom: 108px;
+    }
+    .contentWrap{
+        display: flex;
+        flex-direction: column;
+        margin-left: 160px;
+        margin-right: 160px;
+        h2{
+            font-size: 30px;
+            margin-bottom: 110px;
+        }
+        .content{
+            display: flex;
+            align-items: flex-start;
+            font-size: 15px;
+            gap: 36px;
+            margin-bottom: 80px;
+            h3{
+                width: 92px;
+                flex-shrink: 0;
+            }
+            .line{
+                width: 77px;
+                border-top: 1px solid black;
+                // margin: 12px 36px 0 36px;
+                margin-top: 14px;
+                flex-shrink: 0;
+            }
+            p{
+                max-width: 1000px;
+            }
+            a{
+                color: rgb(28, 69, 194);
+            }
+        }
+    }
+</style>
+<Layout pageTitle="Sample01 - Astroについて">
+    <section>
+        <picture><Image src={mainImage} width={1200} class={"mainImg"} alt=""></picture>
+        <div class="contentWrap">
+            <h2>ColorsTaiwan LPサイト</h2>
+            <div class="contents">
+                <section class="content">
+                    <h3>概要</h3>
+                    <div class="line"></div>
+                    <p>友安製作所様との企業連携課題として制作した家具のLPサイトです。商品の魅力だけでなく、家具を取り入れた暮らしをイメージしながら選べる構成を目指しました。</p>
+                </section>
+                <section class="content">
+                    <h3>コンセプト</h3>
+                    <div class="line"></div>
+                    <p>家具を選ぶだけでなく、理想の暮らしを想像できる。</p>
+                </section>
+                <section class="content">
+                    <h3>目的</h3>
+                    <div class="line"></div>
+                    <p>商品の魅力と使用シーンを伝え、ユーザーが自分の暮らしに取り入れたイメージを持ちながら家具を選べるようにすること。</p>
+                </section>
+                <section class="content">
+                    <h3>ターゲット</h3>
+                    <div class="line"></div>
+                    <p>30代共働き夫婦</p>
+                </section>
+                <section class="content">
+                    <h3>情報設計</h3>
+                    <div class="line"></div>
+                    <p>ファーストビューで世界観を伝えた後、商品の特徴、使用シーン、購入への導線を自然な流れで配置し、ユーザーがスムーズに情報を理解できる構成にしました。</p>
+                </section>
+                <section class="content">
+                    <h3>デザイン</h3>
+                    <div class="line"></div>
+                    <p>家具を配置した生活空間の写真を大きく使用し、実際の暮らしをイメージしやすいデザインを意識してデザインしました。</p>
+                </section>
+                <section class="content">
+                    <h3>制作期間</h3>
+                    <div class="line"></div>
+                    <p>5ヶ月</p>
+                </section>
+                <section class="content">
+                    <h3>使用ツール</h3>
+                    <div class="line"></div>
+                    <p>HTML,CSS,Illustrator</p>
+                </section>
+                <section class="content">
+                    <h3>作品URL</h3>
+                    <div class="line"></div>
+                    <a href="https://click.ecc.ac.jp/ecc/hnisida/tomoyasu-teamA/">https://click.ecc.ac.jp/ecc/hnisida/tomoyasu-teamA/</a>
+                </section>
+            </div>
+        </div>
+    </section>
+</Layout>

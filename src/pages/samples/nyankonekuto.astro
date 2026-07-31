@@ -1,0 +1,104 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+import { Image } from "astro:assets";
+import mainImage from "../../assets/nyankonekuto.png"
+import Image from "astro/components/Image.astro";
+---
+<style lang="scss">
+    .mainImg{
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        margin-bottom: 108px;
+    }
+    .contentWrap{
+        display: flex;
+        flex-direction: column;
+        margin-left: 160px;
+        margin-right: 160px;
+        h2{
+            font-size: 30px;
+            margin-bottom: 110px;
+        }
+        .content{
+            display: flex;
+            align-items: flex-start;
+            font-size: 15px;
+            gap: 36px;
+            margin-bottom: 80px;
+            h3{
+                width: 92px;
+                flex-shrink: 0;
+            }
+            .line{
+                width: 77px;
+                border-top: 1px solid black;
+                // margin: 12px 36px 0 36px;
+                margin-top: 14px;
+                flex-shrink: 0;
+            }
+            p{
+                max-width: 1000px;
+            }
+            a{
+                color: rgb(28, 69, 194);
+            }
+        }
+    }
+</style>
+<Layout pageTitle="Sample01 - Astroについて">
+    <section>
+        <picture><Image src={mainImage} width={1200} class={"mainImg"} alt=""></picture>
+        <div class="contentWrap">
+            <h2>にゃんコネクト</h2>
+            <div class="contents">
+                <section class="content">
+                    <h3>概要</h3>
+                    <div class="line"></div>
+                    <p>旅先で撮影したチェキ風写真を、その場所にいる人だけと共有できる写真共有アプリです。位置情報を活用し、同じ場所を訪れた人同士が期間限定で思い出を共有できる新しい体験を提供します。</p>
+                </section>
+                <section class="content">
+                    <h3>コンセプト</h3>
+                    <div class="line"></div>
+                    <p>近くにいる人とだけ広がる、思い出の新体験。</p>
+                </section>
+                <section class="content">
+                    <h3>目的</h3>
+                    <div class="line"></div>
+                    <p>旅先での思い出をその場限りの特別な体験として共有し、人との新たなつながりや旅の楽しさを生み出すこと。</p>
+                </section>
+                <section class="content">
+                    <h3>ターゲット</h3>
+                    <div class="line"></div>
+                    <p>旅行やおでかけが好きな10代後半〜20代の若者。</p>
+                </section>
+                <section class="content">
+                    <h3>情報設計</h3>
+                    <div class="line"></div>
+                    <p>写真の投稿・閲覧・デコレーションを直感的に操作できるよう設計しました。また、位置情報を活用した「近くにいる人だけが閲覧できる」という特徴が伝わるよう、投稿から閲覧までの流れをシンプルに構成しています。</p>
+                </section>
+                <section class="content">
+                    <h3>デザイン</h3>
+                    <div class="line"></div>
+                    <p>チェキをモチーフにしたレトロで親しみやすいデザインを採用しました。写真が主役になるレイアウトと、デコレーション機能によって、旅の思い出を自分らしく残せる世界観を表現しています。</p>
+                </section>
+                <section class="content">
+                    <h3>制作期間</h3>
+                    <div class="line"></div>
+                    <p>5ヶ月</p>
+                </section>
+                <section class="content">
+                    <h3>使用ツール</h3>
+                    <div class="line"></div>
+                    <p>HTML,CSS,Illustrator</p>
+                </section>
+                <section class="content">
+                    <h3>作品URL</h3>
+                    <div class="line"></div>
+                    <a href="https://tomato-stew-x8s4.vercel.app">https://tomato-stew-x8s4.vercel.app</a>
+                </section>
+            </div>
+        </div>
+    </section>
+</Layout>

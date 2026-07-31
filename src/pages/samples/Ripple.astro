@@ -1,0 +1,105 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+import { Image } from "astro:assets";
+import mainImage from "../../assets/Ripple.jpg"
+import Image from "astro/components/Image.astro";
+---
+<style lang="scss">
+    .mainImg{
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        margin-bottom: 108px;
+    }
+    .contentWrap{
+        display: flex;
+        flex-direction: column;
+        margin-left: 160px;
+        margin-right: 160px;
+        h2{
+            font-size: 30px;
+            margin-bottom: 110px;
+        }
+        .content{
+            display: flex;
+            align-items: flex-start;
+            font-size: 15px;
+            gap: 36px;
+            margin-bottom: 80px;
+            h3{
+                width: 92px;
+                flex-shrink: 0;
+            }
+            .line{
+                width: 77px;
+                border-top: 1px solid black;
+                // margin: 12px 36px 0 36px;
+                margin-top: 14px;
+                flex-shrink: 0;
+            }
+            p{
+                max-width: 1000px;
+            }
+            a{
+                color: rgb(28, 69, 194);
+            }
+        }
+    }
+</style>
+<Layout pageTitle="Sample01 - Astroについて">
+    <section>
+        <picture><Image src={mainImage} width={1200} class={"mainImg"} alt=""></picture>
+        <div class="contentWrap">
+            <h2>Ripple</h2>
+            <div class="contents">
+                <section class="content">
+                    <h3>概要</h3>
+                    <div class="line"></div>
+                    <p>友達を誘いたいけれど、断られることへの不安から誘えない人に向けた、友達限定のコミュニティアプリです。興味や行きたい場所を気軽に共有し、共通の「好き」をきっかけに自然な交流やおでかけにつなげます。</p>
+                </section>
+                <section class="content">
+                    <h3>コンセプト</h3>
+                    <div class="line"></div>
+                    <p>共通の「好き」から、自然につながる。</p>
+                </section>
+                <section class="content">
+                    <h3>目的</h3>
+                    <div class="line"></div>
+                    <p>断られることへの不安を軽減し、友達を気軽に誘えるきっかけをつくること。</p>
+                </section>
+                <section class="content">
+                    <h3>ターゲット</h3>
+                    <div class="line"></div>
+                    <p>高校生から大学生</p>
+                </section>
+                <section class="content">
+                    <h3>情報設計</h3>
+                    <div class="line"></div>
+                    <p>ユーザーが投稿から交流までスムーズに行えるよう、ホーム・投稿・チャット・プロフィールなどの機能を整理しました。また、興味の共有から思い出の記録までを自然な流れで利用できる画面構成を意識しました。</p>
+                </section>
+                <section class="content">
+                    <h3>デザイン</h3>
+                    <div class="line"></div>
+                    <p>「興味が波紋のように広がる」というコンセプトから海をモチーフに採用し、水色を基調とした配色や波紋を取り入れたデザインで、親しみやすく穏やかな世界観を表現しました。また、吹き出しやイラストを活用し、楽しみながら操作できるUIを目指しました。</p>
+                </section>
+                <section class="content">
+                    <h3>制作期間</h3>
+                    <div class="line"></div>
+                    <p>5ヶ月</p>
+                </section>
+                <section class="content">
+                    <h3>使用ツール</h3>
+                    <div class="line"></div>
+                    <p>HTML,CSS,javaScript,llustrator</p>
+                </section>
+                <section class="content">
+                    <h3>作品URL</h3>
+                    <div class="line"></div>
+                    <a href="https://click.ecc.ac.jp/ecc/rtanimura/Ripple/">https://click.ecc.ac.jp/ecc/rtanimura/Ripple/</a>
+                </section>
+
+            </div>
+        </div>
+    </section>
+</Layout>

@@ -1,0 +1,99 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+import { Image } from "astro:assets";
+import mainImage from "../../assets/poster1.png"
+import Image from "astro/components/Image.astro";
+---
+<style lang="scss">
+    .mainImg{
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        margin-bottom: 108px;
+    }
+    .contentWrap{
+        display: flex;
+        flex-direction: column;
+        margin-left: 160px;
+        margin-right: 160px;
+        h2{
+            font-size: 30px;
+            margin-bottom: 110px;
+        }
+        .content{
+            display: flex;
+            align-items: flex-start;
+            font-size: 15px;
+            gap: 36px;
+            margin-bottom: 80px;
+            h3{
+                width: 92px;
+                flex-shrink: 0;
+            }
+            .line{
+                width: 77px;
+                border-top: 1px solid black;
+                // margin: 12px 36px 0 36px;
+                margin-top: 14px;
+                flex-shrink: 0;
+            }
+            p{
+                max-width: 1000px;
+            }
+            a{
+                color: rgb(28, 69, 194);
+            }
+        }
+    }
+</style>
+<Layout pageTitle="Sample01 - Astroについて">
+    <section>
+        <picture><Image src={mainImage} width={1200} class={"mainImg"} alt=""></picture>
+        <div class="contentWrap">
+            <h2>中崎町キャンドルナイトポスター</h2>
+            <div class="contents">
+                <section class="content">
+                    <h3>概要</h3>
+                    <div class="line"></div>
+                    <p>中崎町キャンドルナイトの魅力を発信するイベントポスターを制作しました。イベントの幻想的な雰囲気や楽しさが伝わるようデザインしています。</p>
+                </section>
+                <section class="content">
+                    <h3>コンセプト</h3>
+                    <div class="line"></div>
+                    <p>キャンドルの灯りが生み出す、幻想的で温かみのある夜の雰囲気を表現する。</p>
+                </section>
+                <section class="content">
+                    <h3>目的</h3>
+                    <div class="line"></div>
+                    <p>イベントの魅力を分かりやすく伝え、より多くの人に来場してもらうきっかけをつくること。</p>
+                </section>
+                <section class="content">
+                    <h3>ターゲット</h3>
+                    <div class="line"></div>
+                    <p>中崎町の人</p>
+                </section>
+                <section class="content">
+                    <h3>情報設計</h3>
+                    <div class="line"></div>
+                    <p>イベント名を最も目立つ位置に配置し、日時・場所・内容などの必要な情報を優先順位を付けて整理することで、短時間でも内容が伝わる構成にしました。</p>
+                </section>
+                <section class="content">
+                    <h3>デザイン</h3>
+                    <div class="line"></div>
+                    <p>キャンドルの温かい光をイメージした配色や写真を取り入れ、夜の幻想的な雰囲気を感じられるようにしました。また、文字の大きさや余白を工夫し、情報が読み取りやすいレイアウトを意識しました。</p>
+                </section>
+                <section class="content">
+                    <h3>制作期間</h3>
+                    <div class="line"></div>
+                    <p>2ヶ月</p>
+                </section>
+                <section class="content">
+                    <h3>使用ツール</h3>
+                    <div class="line"></div>
+                    <p>llustrator,Photoshop</p>
+                </section>
+            </div>
+        </div>
+    </section>
+</Layout>

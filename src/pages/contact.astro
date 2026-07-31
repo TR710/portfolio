@@ -1,0 +1,123 @@
+---
+import Layout from "../layouts/Layout.astro"
+---
+<style lang="scss">
+    @use "sass:color";
+    $erro:var.$input-error-color;
+    
+
+
+    %input-base{
+        border: solid 1px #AAA;
+        border-radius: 8px;
+        padding: 0.8rem;
+        font-size: 1.6rem;
+        width: 100%;
+    }
+    %message-base{
+        border: solid 1px $erro;
+        padding: 0.4rem;
+        letter-spacing: 0.1rem;
+        font-size: 1.2rem;
+    }
+    %btn-base{
+        background-color: #AAA;
+        color: #FFF;
+        font-size: 1.4rem;
+        padding: 1rem;
+        border-radius: 4px;
+        width: 240px;
+        &:hover{
+        background-color: #BBB;
+        }
+    }
+
+
+    .contactWrap{
+        border: solid 1px rgb(86, 71, 255);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .contactTitle{
+        text-align: center;
+        h2{
+            font-size: 1.8rem;
+        }
+        p{
+            font-size: 1.2rem;
+        }
+    }
+    .Wrap{
+        border: 1px solid tomato;
+        display: flex;
+        align-items: center;
+        label{
+            display: flex;
+            font-size: 1.5rem;
+            .required{
+                @extend %message-base;
+                color:$erro;
+            }
+            .error{
+                @extend %message-base;
+                color: #FFF;
+                background-color: $erro;
+            }
+        }
+        input{
+            @extend %input-base;
+        }
+        .Txts{
+            .errorTxt{
+                color: $erro;
+            }
+        }
+    }
+    
+</style>
+
+
+<Layout>
+    <main>
+        <div class="contactWrap">
+            <div class="contactTitle">
+                <h2>Contact</h2>
+                <p>お問い合わせは下記フォームにて送信ください</p>
+            </div>
+            <form action="" method="post">
+                    <div class="formWrap">
+                    <div class="Wrap">
+                        <label for="name">
+                            お名前
+                            <span class="required">必須</span>
+                        </label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="Wrap">
+                        <label for="email">
+                            メールアドレス
+                            <span class="error">入力エラー</span>
+                        </label>
+                        <div class="Txts">
+                            <input type="text" name="email">
+                            <p class="errorTxt">メールアドレスが正しくありません</p>
+                        </div>
+                    </div>
+                    <div class="Wrap">
+                        <label for="content">
+                            内容
+                            <textarea name="content" id="contet"></textarea>
+                        </label>
+                    </div>
+                    <div>
+                        <input type="button" value="訂正">
+                        <input type="button" value="確認">
+                    </div>
+                
+                </form>
+            </div>
+            
+        </div>
+    </main>
+</Layout>

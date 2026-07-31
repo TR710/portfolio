@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import thumbNoImage from "../assets/sample05_noimage.jpg"
+import Sample from "./Sample.astro";
+import { samples } from "../scripts/sample_data.js";
+import { safeDecode } from "astro:schema";
+
+// const tags =[
+//     "astro",
+//     "sass",
+//     "js"
+// ];
+
+---
+    {
+        samples.map((sample)=>(
+        <Sample
+        {...sample}
+        />
+        ))
+    }
+<!--
+        title={sample.title}
+        description={sample.description}
+        tag={sample.tag}
+        pageURL={sample.pageURL}
+-->
+
+
+<!-- <article class="thumb">
+    <a href="/samples/sample01/">
+        <picture class="thumb__image">
+            <Image src={thumbNoImage} alt="No Image" />
+        </picture>
+    </a>
+    <div class="thumb__body">
+        <a href="samples/sample01" class="thumb__link">
+            <h3>sample01 - Astroページの作成</h3>
+            <p>Astroをインストールし、ページをはじめて作成したもの</p>
+        </a>
+        <div class="thumb__tags">
+            <span class="thumb__tag" data-tag="astro"><a href="">Astro</a></span>
+            <span class="thumb__tag" data-tag="sass"><a href="">Sass</a></span>
+            <span class="thumb__tag" data-tag="js"><a href="">Js</a></span>
+        </div>
+    </div>
+</article>
+<article class="thumb">
+    <a href="/samples/sample_a01/">
+        <picture class="thumb__image">
+            <Image src={thumbNoImage} alt="No Image" />
+        </picture>
+    </a>
+    <div class="thumb__body">
+        <a href="/samples/sample_a01/" class="thumb__link">
+            <h3>sample_a01 - データの受け渡し</h3>
+            <p>Astroのページ間でデータの受け渡しを行うサンプル</p>
+        </a>
+        <div class="thumb__tags">
+            <span class="thumb__tag" data-tag="astro"><a href="">Astro</a></span>
+        </div>
+    </div>
+</article> -->
+
+<!-- <Sample
+    title="sample01 - Astroページの作成"
+    description="Astroをインストールし、ページをはじめて作成したもの"
+    tag="astro"
+    pageURL="/samples/sample01/"
+/>
+<Sample 
+    title="sample_a01 - データの受け渡し"
+    description="Astroのページ間でデータの受け渡しを行うサンプル"
+    tag="astro"
+    pageURL="/samples/sample_a01/"
+/>
+<Sample
+title="sample_s01 - Sassの基本記法"
+description="Sassを使用して基本的な記述方法を行うサンプル"
+tag="sass"
+pageURL="/samples/sample_s01/"
+/>
+<Sample
+title="sample_s02 - Sassの色演算"
+description="Sassを使用してカラー値の演算をおこなうサンプルファイル"
+tag="sass"
+pageURL="/samples/sample_s02/"
+/>
+<Sample
+title="sample_s03 - Sassの再利用1 @extend"
+description="Sassを使用してスタイルの再利用を行うサンプル"
+tag="sass"
+pageURL="/samples/sample_s03/"
+/>
+<Sample
+title="sample_s04 - Sassの再利用2 @mixin"
+description="Sassを使用してスタイルの再利用を行うサンプル"
+tag="sass"
+pageURL="/samples/sample_s04/"
+/>
+<Sample
+title="sample_s05 - メディアクエリ @media"
+description="@mediaを使ったブラウザサイズに合わせたスタイルの設定"
+tag="sass"
+pageURL="/samples/sample_s05/"
+/>
+<Sample
+title="sample_j01 - javaScriptの記述"
+description="Astro内でjavaScriptで実行するための基本"
+tag="js"
+pageURL="/samples/sample_j01/"
+/>
+<Sample
+title="sample_j02 - 複数データとDOM操作"
+description="複数データとDOM操作について"
+tag="js"
+pageURL="/samples/sample_j02/"
+/> -->

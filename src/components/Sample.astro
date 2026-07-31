@@ -1,0 +1,122 @@
+---
+// import {Image} from "astro:assets";
+// import thumbNoImage from "../assets/sample05_noimage.jpg";
+
+const {title,description,tag,pageURL,imageURL} = Astro.props;
+
+---
+<style lang="scss">
+
+@use "sass:color";
+
+$astro:var.$color-astro;
+$sass:var.$color-sass;
+$js:var.$color-js;
+$link:var.$link-color;
+$color-hover:var.$link-color-hover;
+
+.thumb{
+    &__image{
+        display: block;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        img{
+            border-radius: 8px;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: opacity 0.3s;
+            &:hover{
+                cursor: pointer;
+                opacity: 0.7;
+            }
+        }
+    }
+    &__body{
+        display: grid;
+        h3{
+            font-size: 1.6rem;
+        }
+        p{
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+    }
+    &__link{
+        margin-top: 1rem;
+        color: $link;
+        &:hover{
+            text-decoration: none;
+            color: $color-hover;
+        }
+    }
+    &__tags{
+        margin: 16px 0;
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+    }
+    &__tag{
+        color: #999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        a{
+            padding: 0.4rem 1rem;
+            width: 100%;
+            line-height: 1;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+        &[data-tag="個人制作"]>a{
+            @include mixin.tagColor(var.$color-astro)
+            // color:$astro;
+            // border: solid 1px $astro;
+            // &:hover{
+            //     color: #FFF;
+            //     text-decoration: none;
+            //     background-color:$astro;
+            // }
+        }
+        &[data-tag="チーム制作"]>a{
+            @include mixin.tagColor(var.$color-sass)
+            // color:$sass;
+            // border: solid 1px $sass;
+            // &:hover{
+            //     color: #FFF;
+            //     text-decoration: none;
+            //     background-color: $sass;
+            // }
+        }
+        &[data-tag="チーム・企業連携"]>a{
+            @include mixin.tagColor(var.$color-js)
+            // color:$js;
+            // border: solid 1px $js;
+            // &:hover{
+            //     color: #FFF;
+            //     text-decoration: none;
+            //     background-color:$js;
+            // }
+        }
+    }
+}
+</style>
+
+
+<article class="thumb">
+    <a href={pageURL}>
+        <picture class="thumb__image">
+            <img src={imageURL} alt="No Image" />
+        </picture>
+    </a>
+    <div class="thumb__body">
+        <a href="samples/sample01" class="thumb__link">
+            <h3>{title}</h3>
+            <p>{description}</p>
+        </a>
+        <div class="thumb__tags">
+            <span class="thumb__tag" data-tag={tag}><a href="">{tag}</a></span>
+        </div>
+    </div>
+</article>

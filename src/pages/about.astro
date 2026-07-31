@@ -1,0 +1,60 @@
+---
+import Layout from "../layouts/Layout.astro"
+import { Image } from "astro:assets"
+import mainImage from "../assets/sample03_02.jpg"
+
+---
+<style lang="scss">
+    h2{
+        font-size: 30px;
+    }
+    .introduce{
+        display: flex;
+        .mainImg{
+            width: 547px;
+            height: 420px;
+        }
+        .content{
+            display: flex;
+            flex-direction: column;
+            margin: 30px 40px;
+            h3{
+                font-size: 25px;
+            }
+            p{
+                font-size: 15px;
+                line-height: 3.5;
+            }
+        }
+    }
+    .skill{
+        margin-top: 40px;
+    }
+</style>
+
+
+<Layout>
+<main>
+    <h2>About me</h2>
+    <section class="introduce">
+        <picture>
+            <Image src={mainImage} alt="メインイメージ" class={"mainImg"}/>
+        </picture>
+        <div class="content">
+            <h3>谷村蕗胡</h3>
+            <p>ECCコンピュター専門学校所属<br>
+                Webデザインコース2年<br>
+                専門学校では、Webサイトやアプリの制作を行なっています。<br>
+                デザイナーを目指して日々頑張っています。
+            </p>
+        </div>
+    </section>
+    <!-- <section>
+        <h2 class="skill">Skill</h2>
+
+    </section> -->
+
+</main>
+</Layout>
+
+

@@ -1,0 +1,16 @@
+@use "sass:color";
+
+$sample_s02-base-color:tomato;
+
+
+
+// 課題4
+$color-astro:#ffb700;
+$color-sass:#ffa2f6;
+$color-js:#1de6dc;
+$link-color:#333;
+$link-color-hover:color.scale($link-color,$lightness:50%);
+
+//課題5
+$input-error-color:#B53939;
+$main-color:#395DEA;

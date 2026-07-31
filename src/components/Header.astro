@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import LogoImg from "../assets/logo.svg";
+const {pathname}=Astro.url;
+
+
+function isActive(url:string){
+	//return pathname === url ? "active" : "";//
+    //ルートパス（トップページ）かどうかの確認//
+    //pathname === "/" もらえるページ
+    //url === "/" HOME (/)を押した時
+    //一緒の時は===//
+    if(url ==="/"){    
+        return pathname === "/" ? "active" : "";
+    }
+    return pathname.startsWith(url) ? "active" : "";
+    //url=送られてきた文字が/の時//
+
+        
+    
+}
+console.log(pathname);
+---
+<style>
+    header{
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        border-bottom: solid 1px #DEDEDE;
+        gap: 16px;
+    
+        h1{
+            font-size: 2.4rem;
+            width: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            img{
+                width: 100%;
+                }
+        }
+        
+        nav{
+            ul{
+                display: flex;
+                flex-direction: row;
+                gap: 2rem;
+                li{
+                    a{
+                        text-decoration: none;
+                        position: relative;
+                        display: inline-block;
+                        padding-bottom: 4px;
+                        &.active{
+                            border-bottom: solid 1px #333;
+                            z-index: 10;
+                        }
+                        &::after{
+                            content: "";
+                            position: absolute;
+                            left: 0;
+                            bottom: -1px;
+                            z-index: 1;
+                            width: 100%;
+                            height: 1px;
+                            border-bottom: solid 1px #bbb;
+                            transform: scaleX(0);
+                            transform-origin: left;
+                            transition: transform .3s ease;
+                        }
+
+                        &:hover::after{
+                            transform: scaleX(1);
+                        }
+
+                        &.active::after{
+                            transform: scaleX(0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+</style>
+
+<header>
+    <a href="#">
+        <h1>        
+            <Image src={LogoImg} alt="WD DESIGN"/>
+        </h1>
+    </a>
+    <nav>
+		<ul>
+			<li><a href="/" class={ isActive ("/")}>HOME</a></li>
+			<!-- <li><a href="/welcome/" class={ isActive("/welcome/")}>WELCOME</a></li> -->
+			<li><a href="/about/" class={ isActive("/about/")}>ABOUT</a></li>
+            <li><a href="/samples/" class={ isActive("/samples/")}>WORK</a></li>
+            <li><a href="/contact/" class={ isActive("/contact/")}>CONTACT</a></li>
+		</ul>
+	</nav>
+</header>
