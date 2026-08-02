@@ -2,6 +2,12 @@
 import Layout from "../layouts/Layout.astro"
 import { Image } from "astro:assets"
 import mainImage from "../assets/sample03_02.jpg"
+import Image from "astro/components/Image.astro"
+import skillImg1 from "../assets/html.png"
+import skillImg2 from "../assets/css.png"
+import skillImg3 from "../assets/java-script.png"
+import skillImg4 from "../assets/illustrator.png"
+import skillImg5 from "../assets/photoshop.png"
 
 ---
 <style lang="scss">
@@ -30,6 +36,12 @@ import mainImage from "../assets/sample03_02.jpg"
     .skill{
         margin-top: 40px;
     }
+    .skillList{
+        display: flex;
+        justify-content: space-between;
+        margin-top: 50px;
+        // border: 1px solid tomato;
+    }
 </style>
 
 
@@ -49,10 +61,28 @@ import mainImage from "../assets/sample03_02.jpg"
             </p>
         </div>
     </section>
-    <!-- <section>
+    <section>
         <h2 class="skill">Skill</h2>
+        <div class="skillList">
+            <p>
+                <Image src={skillImg1} alt="" width={100}>
+            </p>
+            <p>
+                <Image src={skillImg2} alt="" width={100}>
+            </p>
+            <p>
+                <Image src={skillImg3} alt="" width={100}>
+            </p>
+            <p>
+                <Image src={skillImg4} alt="" width={100}>
+            </p>
+            <p>
+                <Image src={skillImg5} alt="" width={100}>
+            </p>
 
-    </section> -->
+        </div>
+
+    </section>
 
 </main>
 </Layout>
